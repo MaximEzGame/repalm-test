@@ -68,8 +68,8 @@ nav a:hover::after {
     border-radius: 0 0 6px 6px;
     box-shadow: 0 4px 12px rgba(0,0,0,0.15);
     overflow: hidden;
+    pointer-events: none;
     opacity: 0;
-    visibility: hidden;
     transform: translateY(10px);
     transition: opacity 0.3s ease, transform 0.3s ease;
     min-width: 100px;
@@ -92,7 +92,7 @@ nav a:hover::after {
 
 .dropdown:hover .dropdown-menu {
     opacity: 1;
-    visibility: visible;
+    pointer-events: auto;
     transform: translateY(0);
 }
 
