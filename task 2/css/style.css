@@ -100,7 +100,27 @@ nav a:hover::after {
     display: none;
 }
 
+
+#menu-toggle {
+    display: none;
+}
+
+
+
 @media (max-width: 768px) {
+
+    .burger-css {
+        display: flex;
+    }
+
+    .header {
+        max-height: 0;
+        opacity: 0;
+        overflow: hidden;
+        transform: translateY(-20px);
+        transition: all 0.4s ease;
+    }
+
     nav {
         flex-direction: column;
         gap: 10px;
@@ -131,6 +151,67 @@ nav a:hover::after {
         top: 0%;
         left: 110%;
         border-radius: 6px;
+    }
+
+    .burger-css {
+        flex-direction: column;
+        margin: 20px;
+    }
+    
+    #nav-icon4 {
+        width: 30px;
+        height: 22.5px;
+        position: relative;
+        cursor: pointer;
+    }
+    
+    #nav-icon4 span {
+        display: block;
+        position: absolute;
+        height: 4px;
+        width: 100%;
+        background: #fff;
+        border-radius: 4px;
+        left: 0;
+        transform: rotate(0deg);
+        transition: .25s ease-in-out;
+    }
+    
+    
+    #nav-icon4 span:nth-child(1) {
+        top: 0px;
+        transform-origin: left center;
+    }
+    #nav-icon4 span:nth-child(2) {
+        top: 9px;
+        transform-origin: left center;
+    }
+    #nav-icon4 span:nth-child(3) {
+        top: 18px;
+        transform-origin: left center;
+    }
+    
+    
+    #menu-toggle:checked + #nav-icon4 span:nth-child(1) {
+        transform: rotate(45deg);
+        top: -2px;
+        left: 4px;
+    }
+    #menu-toggle:checked + #nav-icon4 span:nth-child(2) {
+        width: 0%;
+        opacity: 0;
+    }
+    #menu-toggle:checked + #nav-icon4 span:nth-child(3) {
+        transform: rotate(-45deg);
+        top: 20px;
+        left: 4px;
+    }
+    
+
+    #menu-toggle:checked ~ .header {
+        max-height: 500px;
+        opacity: 1;
+        transform: translateY(0);
     }
     
 }
