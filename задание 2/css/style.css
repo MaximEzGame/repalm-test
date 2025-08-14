@@ -1,0 +1,136 @@
+body {
+    background: linear-gradient(90deg, #0047cc,#005aff,#3898ff);
+    font-family: Arial, sans-serif;
+    margin: 0;
+}
+
+nav {
+    background: #fff;
+    border-radius: 8px;
+    padding: 0 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 40px;
+    height: 50px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    max-width: 650px;
+    margin: 40px auto;
+    position: relative;
+}
+
+nav a {
+    position: relative;
+    text-decoration: none;
+    color: #333;
+    font-size: 15px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 0;
+    transition: color 0.3s ease;
+}
+
+nav a:hover {
+    color: #0057ff;
+}
+
+nav a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -4px;
+    width: 0%;
+    height: 2px;
+    background: #0057ff;
+    transition: width 0.3s ease;
+}
+
+nav a:hover::after {
+    width: 100%;
+}
+
+.icon {
+    width: 18px;
+    height: 18px;
+    fill: currentColor;
+}
+
+.dropdown {
+    position: relative;
+}
+
+.dropdown-menu {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    background: #f8f8f8;
+    border-radius: 0 0 6px 6px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    overflow: hidden;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(10px);
+    transition: opacity 0.3s ease, transform 0.3s ease;
+    min-width: 100px;
+    z-index: 5;
+    padding-bottom: 7px;
+}
+
+.dropdown-menu a {
+    padding: 10px 15px;
+    display: block;
+    font-size: 14px;
+    color: #333;
+    gap: 0;
+}
+
+.dropdown-menu a:hover {
+    background: #e6e6e6;
+    color: #0057ff;
+}
+
+.dropdown:hover .dropdown-menu {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.dropdown> a > svg:last-of-type {
+    display: none;
+}
+
+@media (max-width: 768px) {
+    nav {
+        flex-direction: column;
+        gap: 10px;
+        padding: 10px;
+        margin: 30px 30px;
+        max-width: 140px;
+        height: auto;
+        align-items: start; 
+    }
+
+    .dropdown {
+        min-width: 90px;
+    }
+
+    .dropdown> a > svg:last-of-type {
+        display: block;
+    }
+
+    .dropdown:nth-child(2)> a > svg:last-of-type {
+        margin-left: 15px;
+    }
+
+    .dropdown:nth-child(3)> a > svg:last-of-type {
+        margin-left: 22px;
+    }
+
+    .dropdown-menu {
+        top: 0%;
+        left: 110%;
+        border-radius: 6px;
+    }
+    
+}
